@@ -1,16 +1,25 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "flockwatch",
+  "title": "Flock Watch",
+  "description": "Track bird flu detections at Canadian premises by week. Compare seasons, provinces and flock types, then check the control zone records.",
+  "category": "explorers",
+  "tags": [
+    "avian influenza",
+    "bird flu",
+    "CFIA",
+    "poultry",
+    "premises",
+    "PCZ",
+    "animal health",
+    "Canada"
+  ],
+  "icon": "radar",
+  "url": "/flockwatch/",
+  "source": "https://github.com/jsdyer/flockwatch",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Canadian Food Inspection Agency records of infected premises, dates and control zone orders, saved with each observed revision."
   }
 }

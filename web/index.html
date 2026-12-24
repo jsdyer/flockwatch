@@ -1,40 +1,50 @@
 <!doctype html>
 <html lang="en-CA" data-theme="forest">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
-  {{VISIT_COUNTER}}
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{{DESCRIPTION}}"><title>Compare weekly bird flu detections in Canada · CoolCode</title>
+<link rel="icon" href="./icon.svg"><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script>
+{{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
-      </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
-</body>
-</html>
+<header><a href="https://coolcode.ca/">← CoolCode.ca</a><strong>{{TITLE}}</strong><a href="#method">Method ↓</a></header>
+<main>
+<div class="intro"><div><h1>How does this bird flu season compare?</h1><p>{{DESCRIPTION}}</p>{{COMMITMENTS}}</div>
+<div class="edition"><label for="edition">CFIA page date · saved UTC</label><select id="edition"></select><small id="check"></small></div></div>
+<div id="loading" role="status">Loading the saved premises records…</div>
+<noscript>Enable JavaScript to compare seasons or see the source table below.</noscript>
+<div id="app" hidden>
+<section class="plot">
+<div class="filters">
+<label>Province<select id="province"></select></label><label>Premises<select id="type"></select></label>
+<label>Virus<select id="virus"><option value="all">All listed</option><option value="hpai">HPAI</option><option value="lpai">LPAI H5</option></select></label>
+<label>Season<select id="season"></select></label><label>Compare with<select id="other"></select></label></div>
+<div id="stats" aria-live="polite"></div>
+<div class="line"><h2>Detections per week</h2><div id="key"></div></div>
+<div id="chart"></div>
+<div class="cursor"><button id="prev" aria-label="Previous week">−</button><input type="range" min="1" id="week" aria-label="Compare through week"><button id="next" aria-label="Next week">+</button><button id="latest">Latest</button></div>
+<div id="focus"></div>
+<div class="foot"><p>Move the cutoff to compare equal numbers of full weeks. Faded bars fall outside the comparison. A dash marks an unfinished week.</p><button id="share">Copy link</button></div>
+</section>
+<div class="caution">The non-commercial definition changed on 9 November 2023. Counts refer to infected premises in CFIA’s table. One premises ID counts once.</div>
+<div class="pair">
+<section class="geo"><h2>Compare provinces</h2><p id="regions"></p><div id="list"></div></section>
+<section class="geo"><h2>Earlier seasons</h2><p id="years"></p><div id="seasons"></div></section>
+</div>
+<section id="records">
+<div class="line"><h2>Premises and control orders</h2><button id="csv">Save CSV ↓</button></div>
+<p>Expand a record for its control zone and quarantine history. Status dates show when we observed a change. Use the <a href="https://inspection.canada.ca/en/animal-health/terrestrial-animals/diseases/reportable/avian-influenza/latest-bird-flu-situation/investigations-and-orders">CFIA table</a> for current orders.</p>
+<div class="filters"><label>Date range<select id="range"><option value="chosen">Selected season to cutoff</option><option value="prior">Comparison season to cutoff</option><option value="week">Selected week only</option><option value="archive">All available dates</option></select></label>
+<label>Zone order<select id="order"><option value="">Any status</option><option>Active</option><option>Revoked</option><option>Released</option><option>N/A</option></select></label>
+<label>Search by place, ID or zone<input type="search" id="search" placeholder="Try Abbotsford or PCZ-374"></label></div>
+<div id="count" role="status"></div><div id="ledger"></div>
+<div id="pager"><button id="back">Previous</button><span id="pages"></span><button id="more">Next</button></div></section>
+</div>
+<section id="method"><h2>Reading the numbers</h2>
+<p>We compare seasons from the Monday of ISO week 27, near 1 July, through the Sunday before the next season. The first full season shown starts in 2022. The table includes earlier records under “All available dates”. Compare equal numbers of completed Monday–Sunday weeks through the CFIA page date. We exclude a 53rd week if either season has only 52. Reporting can lag and the agency may revise earlier weeks.</p>
+<p>The <a href="https://inspection.canada.ca/en/animal-health/terrestrial-animals/diseases/reportable/avian-influenza/latest-bird-flu-situation/investigations-and-orders">Canadian Food Inspection Agency</a> lists infected premises for highly pathogenic avian influenza (HPAI) and low pathogenic H5 (LPAI). We use the displayed detection date. An infected premises ID represents one record. This does not measure bird losses, human cases or unique farms across seasons.</p>
+<p>Commercial and non-commercial categories describe operations. On 9 November 2023, the non-commercial threshold rose from fewer than 300 birds to fewer than 1,000, with the under-300 limit retained for ducks, geese and other Anseriformes. Other requirements apply. The World Organisation for Animal Health classification is a separate field.</p>
+<p>A primary control zone (PCZ) can cover several premises. Its order status is separate from each premises’ quarantine. The first capture is a baseline. Later observations record only differences we saw. N/A means the source supplied no applicable order. Filters and search run locally. The shared link includes comparison settings, excluding record searches.</p>
+<p><a href="./data/archive.json">Versioned data · JSON</a> · <a href="./data/status.json">Last source check</a></p></section>
+<!-- common-use-links -->
+</main><footer><a href="{{SOURCE_URL}}">Source code</a>{{ISSUE_LINK}}</footer></body></html>
