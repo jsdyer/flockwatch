@@ -17,6 +17,15 @@ def text(s):
     return ' '.join(unescape(re.sub('<[^>]+>', ' ', s)).split())
 
 
+def validate_zone_order(zone,order):
+    # CFIA publishes both fields as pending before assigning an order.
+    # Do not infer a zone, an active order or a release from this pair.
+    if (zone,order)==('To be determined','To be determined'):
+        return
+    if not re.fullmatch(r'(?:N/A|PCZ[- ](?:FV)?\d+[A-Z]?)',zone) or not re.fullmatch(r'(?:N/A|Active|Released|Revoked)(?: PCZ[- ][\w-]+ Revoked)?',order):
+        raise ValueError('Unknown zone/status '+zone+' '+order)
+
+
 def parse(s):
     modified=re.search(r'<meta name="dcterms.modified"[^>]*content="([0-9-]+)"',s)
     if not modified:
@@ -41,8 +50,7 @@ def parse(s):
         if key in rows or not text(location) or dt>issued:
             raise ValueError('Duplicate or invalid entry '+public_id)
         province,kind,woah,zone,order=map(text,cells[2:])
-        if not re.fullmatch(r'(?:N/A|PCZ[- ](?:FV)?\d+[A-Z]?)',zone) or not re.fullmatch(r'(?:N/A|Active|Released|Revoked)(?: PCZ[- ][\w-]+ Revoked)?',order):
-            raise ValueError('Unknown zone/status '+zone+' '+order)
+        validate_zone_order(zone,order)
         q='Released' if '*' in cells[1] else 'Under quarantine' if 'quarantine' in place else 'Unspecified'
         if not all([province,kind,woah]):
             raise ValueError('Missing classification')

@@ -10,7 +10,7 @@ We use the [Canadian Food Inspection Agency investigation table](https://inspect
 
 Comparison seasons begin on the Monday of ISO week 27 and end on the Sunday before the next such Monday. This keeps autumn and spring in the same cycle. We compare equal counts of weeks completed by the source page date. The printed example covers 29 June to 20 December 2026 and 30 June to 21 December 2025. Later complete weeks can appear dimmed. The records panel can include the incomplete first season, all earlier dates and the latest partial week. Published counts can lag or change. The earliest record in the December 2026 snapshot was 20 December 2021.
 
-Choose an archived edition for the information known at capture. The first capture is a baseline, not evidence that an order started on that day. We retain an amended order separately from quarantine release. Links store comparison choices in the URL fragment. Searches and exports run locally. Only the standard CoolCode aggregate visit counter runs alongside the tool.
+Choose an archived edition for the information known at capture. The first capture is a baseline, not evidence that an order started on that day. We retain an amended order separately from quarantine release. When CFIA lists both the zone and order as “To be determined”, we keep those values until an update appears. Select that order status and All available dates to include pending records in the latest partial week. Links store comparison choices in the URL fragment. Searches and exports run locally. Only the standard CoolCode aggregate visit counter runs alongside the tool.
 
 ## Expand or customize
 

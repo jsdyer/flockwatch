@@ -3,6 +3,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+import json
 import threading
 root=Path(__file__).resolve().parents[1]
 out=root/'browser-checks';out.mkdir(exist_ok=True)
@@ -34,6 +35,20 @@ try:
         assert 'quarantine' in page.locator('details').first.inner_text()
         with page.expect_download() as dl:page.click('#csv')
         assert 'Abbotsford' in dl.value.path().read_text()
+        # Compare against the selected edition, including incomplete weeks.
+        page.select_option('#province','Canada')
+        page.fill('#search','')
+        page.select_option('#order','To be determined')
+        assert page.locator('#csv').is_disabled()
+        assert page.locator('#ledger details').count()==0
+        archive=json.loads((root/'dist/data/archive.json').read_text())
+        latest=archive['editions'][-1]['captured']
+        pending=sum(versions[-1]['status']=='To be determined' for versions in archive['records'].values())
+        page.select_option('#edition',latest)
+        assert page.locator('#count').inner_text().startswith(f'{pending} records · Canada · All dates')
+        assert page.locator('#csv').is_disabled()==(pending==0)
+        if pending:
+            assert 'To be determined' in page.locator('#ledger summary').first.inner_text()
         assert not errors,errors
         browser.close()
 finally:
