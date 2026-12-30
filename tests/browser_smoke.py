@@ -45,7 +45,8 @@ try:
         latest=archive['editions'][-1]['captured']
         pending=sum(versions[-1]['status']=='To be determined' for versions in archive['records'].values())
         page.select_option('#edition',latest)
-        assert page.locator('#count').inner_text().startswith(f'{pending} records · Canada · All dates')
+        noun='record' if pending==1 else 'records'
+        assert page.locator('#count').inner_text()==f'{pending} {noun} · Canada · All dates'
         assert page.locator('#csv').is_disabled()==(pending==0)
         if pending:
             assert 'To be determined' in page.locator('#ledger summary').first.inner_text()

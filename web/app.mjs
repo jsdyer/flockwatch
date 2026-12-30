@@ -133,7 +133,8 @@ function records(reset=true){
     .filter(r=>range==='archive'||(r.date>=bins[range==='week'?n-1:0].start && r.date<=bins[n-1].end))
     .filter(r=>r.status.startsWith($('order').value) && [r.id,r.place,r.zone,r.province,r.status].some(t=>t.toLowerCase().includes(q)))
   const size=config.rowsPerPage
-  $('count').textContent=matches.length+' records · '+$('province').value+' · '+(range==='archive'?'All dates':bins[range==='week'?n-1:0].start+' through '+bins[n-1].end)
+  const quantity=matches.length===1?'1 record':matches.length+' records'
+  $('count').textContent=quantity+' · '+$('province').value+' · '+(range==='archive'?'All dates':bins[range==='week'?n-1:0].start+' through '+bins[n-1].end)
   $('ledger').replaceChildren(...matches.slice(page*size,(page+1)*size).map(entry))
   if(!matches.length) $('ledger').append(make('p','No matches. Broaden the date range or clear a filter.'))
   $('csv').disabled=!matches.length
